@@ -143,7 +143,7 @@ html[lang="en"] [data-lang="ko"] { display: none !important; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .seg button:not([aria-pressed="true"]):hover { color: var(--cyan); }
 
-/* ---------- landing cover: ink flow (assets/js/landing.js) ---------- */
+/* ---------- landing cover: constellation (assets/js/landing.js) ---------- */
 .landing {
   position: relative; overflow: hidden; background: var(--bg);
   height: calc(100vh - var(--topbar-h));
