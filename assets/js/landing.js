@@ -1,6 +1,7 @@
 /* 첫 화면 맨 앞의 표지 '먹의 흐름'
- * 수천 개의 가는 결이 보이지 않는 흐름(심플렉스 노이즈)을 따라 비단처럼 흐릅니다.
+ * 수천 개의 가는 결이 보이지 않는 흐름(심플렉스 노이즈)을 따라 비단처럼 천천히 흐릅니다.
  * 먹물을 물에 띄워 무늬를 뜨는 마블링에서 가져온 움직임이고, 사진 없이 브라우저가 그립니다.
+ * - 빠르기는 실제 시간 기준이라 화면 주사율(60Hz · 120Hz)과 상관없이 같습니다. 아래 SPEED · FLOW · FADE로 조절합니다.
  * - 표지가 화면에 보이고 탭이 열려 있을 때만 움직입니다(아래로 내려가거나 다른 탭이면 멈춤).
  * - '움직임 줄이기'를 켠 기기에서는 멈춘 그림 한 장만 그립니다.
  * - 오른쪽 위 단추로 멈추고 다시 재생할 수 있습니다. */
@@ -57,20 +58,27 @@
 
   var BG = "#0A0F1E";
   /* 결의 색: 상아(대부분) · 샴페인 금 · 청록 */
-  var COLS = ["rgba(239, 230, 210, 0.34)", "rgba(227, 196, 138, 0.42)", "rgba(108, 224, 240, 0.36)"];
+  var COLS = ["rgba(239, 230, 210, 0.24)", "rgba(227, 196, 138, 0.32)", "rgba(108, 224, 240, 0.28)"];
+  var SPEED = 0.034;      /* 결이 1초에 움직이는 거리 = 표지 높이의 3.4% */
+  var FLOW = 0.012;       /* 흐름 무늬 자체가 바뀌는 빠르기 */
+  var FADE = 0.06, FADE_EVERY = 0.2;   /* 0.2초마다 6%씩 덮어 지난 결이 약 2초에 절반으로 옅어짐 */
+  var SEG = 1.6;          /* 결이 이만큼(px) 움직일 때마다 한 번 긋기 — 느려도 선 밝기가 같도록 */
   var noise = simplex3(23), rnd = mulberry32(5);
-  var w = 0, h = 0, P = [], t = 0;
+  var w = 0, h = 0, P = [], t = 0, fadeAcc = 0;
 
   function spawn(any) {
-    var roll = rnd();
-    return { x: rnd() * w, y: rnd() * h, life: (any ? rnd() : 1) * (220 + rnd() * 260), c: roll < 0.84 ? 0 : roll < 0.95 ? 1 : 2 };
+    var roll = rnd(), x = rnd() * w, y = rnd() * h;
+    return { x: x, y: y, lx: x, ly: y, life: (any ? rnd() : 1) * (10 + rnd() * 14), c: roll < 0.84 ? 0 : roll < 0.95 ? 1 : 2 };
   }
-  /* 한 걸음: 화면을 아주 옅게 덮어 지난 결이 천천히 사라지게 하고, 결마다 흐름 방향으로 한 걸음 긋습니다. */
-  function step(fade) {
-    t += 1 / 60;
-    ctx.fillStyle = "rgba(10, 15, 30, " + fade + ")";
-    ctx.fillRect(0, 0, w, h);
-    var k = 1.45 / h, tz = t * 0.05, sp = Math.max(0.7, h / 420);
+  /* dt초만큼 흐르기: 가끔 화면을 아주 옅게 덮어 지난 결이 천천히 사라지게 하고, 결마다 흐름 방향으로 움직입니다. */
+  function step(dt) {
+    t += dt; fadeAcc += dt;
+    if (fadeAcc >= FADE_EVERY) {
+      fadeAcc -= FADE_EVERY;
+      ctx.fillStyle = "rgba(10, 15, 30, " + FADE + ")";
+      ctx.fillRect(0, 0, w, h);
+    }
+    var k = 1.45 / h, tz = t * FLOW, v = h * SPEED * dt, seg2 = SEG * SEG;
     ctx.lineWidth = Math.max(0.7, h / 700);
     for (var c = 0; c < 3; c++) {
       ctx.strokeStyle = COLS[c];
@@ -79,10 +87,10 @@
         var p = P[i];
         if (p.c !== c) continue;
         var a = noise(p.x * k, p.y * k, tz) * 3.2 + noise(p.x * k * 2.3, p.y * k * 2.3, tz + 9) * 0.9;
-        var nx = p.x + Math.cos(a) * sp, ny = p.y + Math.sin(a) * sp * 0.82;
-        ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny);
-        p.x = nx; p.y = ny; p.life--;
-        if (p.life <= 0 || nx < -5 || ny < -5 || nx > w + 5 || ny > h + 5) P[i] = spawn(false);
+        p.x += Math.cos(a) * v; p.y += Math.sin(a) * v * 0.82; p.life -= dt;
+        var dx = p.x - p.lx, dy = p.y - p.ly;
+        if (dx * dx + dy * dy >= seg2) { ctx.moveTo(p.lx, p.ly); ctx.lineTo(p.x, p.y); p.lx = p.x; p.ly = p.y; }
+        if (p.life <= 0 || p.x < -5 || p.y < -5 || p.x > w + 5 || p.y > h + 5) P[i] = spawn(false);
       }
       ctx.stroke();
     }
@@ -99,15 +107,20 @@
     var n = Math.round(Math.min(1800, Math.max(500, w * h / 520)));
     P = [];
     for (var i = 0; i < n; i++) P.push(spawn(true));
-    /* 처음 화면부터 결이 보이도록 미리 몇 걸음 흘려 둡니다(멈춘 그림 한 장이면 더 많이). */
-    for (var s = 0, m = REDUCED ? 260 : 70; s < m; s++) step(0.02);
+    /* 처음 화면부터 결이 보이도록 몇 초를 미리 흘려 둡니다(멈춘 그림 한 장이면 더 길게). */
+    for (var s = 0, m = REDUCED ? 360 : 180; s < m; s++) step(1 / 30);
   }
 
-  var raf = 0, visible = true, paused = REDUCED;
-  function tick() { raf = requestAnimationFrame(tick); step(0.03); }
+  var raf = 0, last = 0, visible = true, paused = REDUCED;
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+    last = now;
+    if (dt > 0) step(dt);
+  }
   function run() {
     var go = visible && !paused && !document.hidden;
-    if (go && !raf) raf = requestAnimationFrame(tick);
+    if (go && !raf) { last = 0; raf = requestAnimationFrame(tick); }
     else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
   function label() {
