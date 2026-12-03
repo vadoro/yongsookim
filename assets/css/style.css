@@ -19,6 +19,7 @@
   --cyan: #6CE0F0;
   --cyan-wash: rgba(108, 224, 240, 0.10);
   --amber: #F2B54A;
+  --gold: #E3C48A;      /* the amber softened toward champagne (landing cover) */
   --mark: rgba(242, 181, 74, 0.26);
 
   /* research themes — validated categorical set on #0A0F1E (all pairs) */
@@ -141,6 +142,37 @@ html[lang="en"] [data-lang="ko"] { display: none !important; }
 }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .seg button:not([aria-pressed="true"]):hover { color: var(--cyan); }
+
+/* ---------- landing cover: ink flow (assets/js/landing.js) ---------- */
+.landing {
+  position: relative; overflow: hidden; background: var(--bg);
+  height: calc(100vh - var(--topbar-h));
+  height: calc(100svh - var(--topbar-h) - env(safe-area-inset-top, 0px));
+  min-height: 26rem;
+}
+.landing canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* a soft scrim behind the text on the left, and a fade into the page at the bottom */
+.landing::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10, 15, 30, 0.72) 0%, rgba(10, 15, 30, 0.24) 40%, rgba(10, 15, 30, 0) 62%); }
+.landing::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; pointer-events: none;
+  background: linear-gradient(rgba(10, 15, 30, 0), var(--bg)); }
+.landing-inner { position: absolute; left: 0; right: 0; bottom: clamp(4rem, 12vh, 7.5rem); z-index: 1; display: grid; gap: 0.9rem; }
+.landing-eyebrow { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+.landing-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15em 0.45em; font-size: clamp(3.25rem, 9vw, 7.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.landing-name em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 0.46em; letter-spacing: 0; color: var(--cyan); }
+.landing-tag { font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 300; color: var(--ink-2); }
+/* right-hand controls line up with the content column */
+.landing-cue, .cover-pp { position: absolute; z-index: 1; right: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); }
+.landing-cue { bottom: clamp(4rem, 12vh, 7.5rem); display: flex; flex-direction: column; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-3); text-decoration: none; }
+.landing-cue:hover { color: var(--ink); }
+.landing-cue i { width: 1px; height: 3.5rem; background: linear-gradient(currentColor, transparent); transform-origin: top; animation: cue 2.4s ease-in-out infinite; }
+@keyframes cue { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.cover-pp { top: 1.1rem; font: 500 0.6875rem/1 var(--font-mono); letter-spacing: 0.08em; color: var(--ink-3); background: rgba(10, 15, 30, 0.45); border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.8rem; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cover-pp:hover { color: var(--ink); border-color: var(--line-2); }
+@media (max-width: 760px) {
+  .landing::before { background: linear-gradient(0deg, rgba(10, 15, 30, 0.7) 0%, rgba(10, 15, 30, 0.2) 45%, rgba(10, 15, 30, 0) 70%); }
+  .landing-cue span { display: none; }
+}
 
 /* ---------- hero ---------- */
 .hero {
@@ -870,7 +902,7 @@ a.btn { text-decoration: none; }
 @media print {
   :root { --bg: #fff; --panel: #fff; --panel-solid: #fff; --ink: #000; --ink-2: #333; --ink-3: #555; --line: #ccc; --line-2: #999; --cyan: #000; --amber: #000; }
   body { background: #fff; font-size: 10.5pt; line-height: 1.55; }
-  #stars, .progress, .topbar, .to-top, .graph-figure, .inspector, .filters, .chart-figure, .results-bar, .more-wrap, .copy-btn, .footer-actions, .tabs, .ego, .seg, .pill-link { display: none !important; }
+  #stars, .progress, .topbar, .to-top, .landing, .graph-figure, .inspector, .filters, .chart-figure, .results-bar, .more-wrap, .copy-btn, .footer-actions, .tabs, .ego, .seg, .pill-link { display: none !important; }
   .hero { display: block; padding-block: 0; }
   .name-en { text-shadow: none; }
   .section { padding-top: 1.25rem; }
