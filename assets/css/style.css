@@ -145,17 +145,16 @@ html[lang="en"] [data-lang="ko"] { display: none !important; }
 
 /* ---------- landing cover: constellation (assets/js/landing.js) ---------- */
 .landing {
-  position: relative; overflow: hidden; background: var(--bg);
+  position: relative; overflow: hidden;
   height: calc(100vh - var(--topbar-h));
   height: calc(100svh - var(--topbar-h) - env(safe-area-inset-top, 0px));
   min-height: 26rem;
 }
+/* the sky and the scrim behind the text both fade out at the bottom, so the cover melts into the page's own background */
+.landing canvas, .landing::before { -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 .landing canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* a soft scrim behind the text on the left, and a fade into the page at the bottom */
 .landing::before { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(10, 15, 30, 0.72) 0%, rgba(10, 15, 30, 0.24) 40%, rgba(10, 15, 30, 0) 62%); }
-.landing::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; pointer-events: none;
-  background: linear-gradient(rgba(10, 15, 30, 0), var(--bg)); }
 .landing-inner { position: absolute; left: 0; right: 0; bottom: clamp(4rem, 12vh, 7.5rem); z-index: 1; display: grid; gap: 0.9rem; }
 .landing-eyebrow { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
 .landing-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15em 0.45em; font-size: clamp(3.25rem, 9vw, 7.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
@@ -174,16 +173,15 @@ html[lang="en"] [data-lang="ko"] { display: none !important; }
   .landing-cue span { display: none; }
 }
 
-/* ---------- hero ---------- */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  grid-template-areas: "text graph" "insp graph";
-  grid-template-rows: auto 1fr;
-  gap: 1.75rem clamp(1.5rem, 4vw, 3.5rem);
-  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+/* ---------- now: current roles and contact, right under the cover ---------- */
+.hero { padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 3vw, 2rem); }
+.hero-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 3rem; align-items: end; min-width: 0; }
+.hero-text .kicker { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .hero-text { grid-template-columns: minmax(0, 1fr) auto; }
+  .hero-text .kicker { grid-column: 1 / -1; }
+  .hero-text .contact { margin-top: 0; justify-content: flex-end; }
 }
-.hero-text { grid-area: text; min-width: 0; }
 .roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; color: var(--ink-2); font-size: var(--fs-base); line-height: 1.55; }
 .roles li { display: grid; grid-template-columns: 14px 1fr; gap: 0.5rem; align-items: baseline; }
 .roles li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--cyan); transform: translateY(-1px); }
@@ -816,7 +814,6 @@ a.btn { text-decoration: none; }
 @media (max-width: 1023px) {
   .tut-hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .deck { grid-template-columns: minmax(0, 1fr); }
-  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "graph" "insp"; grid-template-rows: auto; }
   .graph-wrap { height: clamp(520px, 80vw, 620px); }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stat:nth-child(4) { border-left: 0; padding-left: 0; }

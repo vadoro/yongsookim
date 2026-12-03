@@ -455,8 +455,13 @@
 
   function neighborsOf(id) { return Object.keys(KW[id].nb).map(Number); }
 
+  /* The keyword network figure (그림 1) was taken off the home page in Dec 2026, when the cover became
+     the keyword constellation (landing.js). These functions do nothing while #graph / #inspector are
+     absent; put the <figure class="graph-figure"> and <aside class="inspector"> markup back into the
+     #hero section of index.html to bring the network back. */
   function renderGraph() {
     var wrap = $("#graph");
+    if (!wrap) return;
     var W = wrap.clientWidth, H = wrap.clientHeight;
     if (!W || !H) return;
     if (!G.laidOut || Math.abs(W - G.W) > 2 || Math.abs(H - G.H) > 2) {
@@ -632,6 +637,7 @@
   function kindLabel(k) { return t(k === "lecture" ? "lecture" : k); }
   function renderInspector() {
     var box = $("#inspector");
+    if (!box) return;
     var legend = '<div class="insp-legend">' + THEME_KEYS.map(function (k) {
       return '<span><i class="dot ' + k + '"></i>' + esc(themeLabel(k)) + "</span>";
     }).join("") + "</div>";
@@ -684,6 +690,7 @@
 
   function initGraphResize() {
     var wrap = $("#graph"), raf = 0;
+    if (!wrap) return;
     function check() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(function () {
