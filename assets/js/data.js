@@ -160,6 +160,7 @@ window.CV = {
   /* type: keynote(기조 강연) | talk(주제 발표·발표) | lecture(특강·강연·초청 강연)
      slides: 발표 슬라이드 주소가 있으면 적으세요. 항목 옆에 '슬라이드' 링크가 생깁니다. */
   lectures: [
+    { year: 2026, date: "2026.12.04", type: "lecture", label: "특강", title: "AI로 쉽게 하는 데이터 분석", where: "2026-2 교사직무연수, 켄싱턴리조트 설악비치점" },
     { year: 2026, date: "2026.11.09", type: "talk", label: "발표", title: "Vibe Learning: AI 활용 교육의 사례와 가능성", where: "성균관대학교 디지털한국철학연구실, 디지털 한국철학 AX 교육 한마당, 성균관대학교 경영관(화상)", slides: "https://claude.ai/artifact/QYoWaZXBh2qyCaEYNg3qnG" },
     { year: 2026, date: "2026.10.27", type: "talk", label: "발표", title: "Vibe Learning: AI 활용 교육의 사례와 가능성", where: "한림대학교 인문학연구소, 제174회 학술집담회, 소울로스터리", slides: "https://claude.ai/artifact/QYoWaZXBh2qyCaEYNg3qnG" },
     { year: 2026, date: "2026.05.30", type: "keynote", label: "기조 강연", title: "비평이론 30년과 그 너머", where: "한국비평이론학회 2026년 봄 학술대회, “동시대 비평이론의 지형과 새로운 비평의 가능성,” 충북대학교" },
