@@ -38,6 +38,7 @@
       roles: { "공저": "공저", "단독": "단독", "공역": "공역" },
       by: function (a) { return a + " 지음"; },
       original: "원저",
+      forthcoming: "게재 예정",
       lecAll: "전체", keynote: "기조 강연", talk: "주제 발표", lectureType: "특강·강연",
       more: function (n) { return "이전 강연 " + n + "건 더 보기"; }, less: "접기",
       abroad: "해외 발표", session: "Session", slidesLink: "슬라이드",
@@ -81,6 +82,7 @@
       roles: { "공저": "co-authored", "단독": "sole author", "공역": "co-translation" },
       by: function (a) { return a; },
       original: "Original",
+      forthcoming: "Forthcoming",
       lecAll: "All", keynote: "Keynotes", talk: "Panel talks", lectureType: "Lectures",
       more: function (n) { return "Show " + n + " earlier lectures"; }, less: "Show fewer",
       abroad: "Abroad", session: "Session", slidesLink: "Slides",
@@ -829,7 +831,9 @@
     }).join("");
     var q = state.q.trim(), source;
     if (p.cat === "article") {
-      source = '<span class="venue">' + highlight(p.venue, q) + "</span>" +
+      source = (p.role ? "<span>" + esc(T[lang()].roles[p.role] || p.role) + "</span>" : "") +
+        '<span class="venue">' + highlight(p.venue, q) + "</span>" +
+        (p.forthcoming ? '<span class="status">' + esc(t("forthcoming")) + "</span>" : "") +
         (p.detail ? '<span class="detail">' + highlight(p.detail, q) + "</span>" : "") +
         (p.doi ? '<a class="doi" href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener" title="doi:' + esc(p.doi) + '">DOI ↗</a>' : "");
     } else if (p.cat === "book") {
