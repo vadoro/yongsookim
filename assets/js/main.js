@@ -831,10 +831,9 @@
     }).join("");
     var q = state.q.trim(), source;
     if (p.cat === "article") {
-      source = (p.role ? "<span>" + esc(T[lang()].roles[p.role] || p.role) + "</span>" : "") +
-        '<span class="venue">' + highlight(p.venue, q) + "</span>" +
-        (p.forthcoming ? '<span class="status">' + esc(t("forthcoming")) + "</span>" : "") +
+      source = '<span class="venue">' + highlight(p.venue, q) + "</span>" +
         (p.detail ? '<span class="detail">' + highlight(p.detail, q) + "</span>" : "") +
+        (p.forthcoming ? '<span class="status">' + esc(t("forthcoming")) + "</span>" : "") +
         (p.doi ? '<a class="doi" href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener" title="doi:' + esc(p.doi) + '">DOI ↗</a>' : "");
     } else if (p.cat === "book") {
       source = "<span>" + esc(T[lang()].roles[p.role] || p.role) + "</span><span>" + highlight(p.publisher, q) + "</span>";

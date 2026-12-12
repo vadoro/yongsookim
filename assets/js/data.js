@@ -9,7 +9,7 @@
  *      amlit  미국문학
  *      film   영화
  *  - 기간(start/end)은 "YYYY" 또는 "YYYY.MM". end를 비워 두면 '현재'로 표시됩니다.
- *  - 논문(articles)에 role: "공저"를 적으면 '공저'로, forthcoming: true를 적으면 '게재 예정'으로 표시됩니다.
+ *  - 논문(articles)에 forthcoming: true를 적으면 권호 뒤에 '게재 예정'이 붙습니다. 쪽수가 정해지면 detail에 넣고 지우세요.
  */
 window.CV = {
   person: {
@@ -109,7 +109,7 @@ window.CV = {
   ],
 
   articles: [
-    { year: 2026, title: "Who Carries the Theory?: A Computational Analysis of Conceptual Travel between Korean and English Literary Studies in South Korea", venue: "Journal of Cultural Analytics", role: "공저", forthcoming: true, themes: ["dh"] },
+    { year: 2026, title: "Who Carries the Theory?: A Computational Analysis of Conceptual Travel between Korean and English Literary Studies in South Korea", venue: "Journal of Cultural Analytics", detail: "11.5 (2026)", doi: "10.22148/jca.1436", forthcoming: true, themes: ["dh"] },
     { year: 2025, title: "한국 영어영문학 연구 70년의 지형도: 의미연결망 분석과 학술지 『영어영문학』(1955-2024)", venue: "영어영문학", detail: "71.4 (2025): 773-810", doi: "10.15794/jell.2025.71.4.002", themes: ["dh"] },
     { year: 2025, title: "학술지 <영어영문학 연구>의 공시적, 통시적 연구 동향: 공기어 연결망 분석(2000-2024)", venue: "영어영문학 연구", detail: "67.2 (2025): 1-32", doi: "10.18853/jjell.2025.67.2.001", themes: ["dh"] },
     { year: 2025, title: "<19세기 영어권 문학>의 학술 논의 지형도: 제목의 의미연결망 1998-2023", venue: "19세기영어권문학", detail: "29.1 (2025): 33-87", doi: "10.24152/NCLE.2025.3.29.1.33", themes: ["dh"] },
